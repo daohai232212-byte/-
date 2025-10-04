@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青少年逻辑思维辩论工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <nav class="navbar">
+            <h1>青少年逻辑思维辩论工具</h1>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#topics">辩论主题</a>
+                <a href="#settings">设置</a>
+                <a href="#about">关于</a>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎页面 -->
+            <section id="home" class="welcome-section">
+                <div class="welcome-content">
+                    <h2>欢迎来到逻辑思维辩论工具</h2>
+                    <p>一款专为5-16岁青少年设计的思维训练平台，通过AI辩论提升逻辑思维能力和批判性思考能力。</p>
+                    <div class="age-selection">
+                        <h3>请选择年龄段：</h3>
+                        <div class="age-buttons">
+                            <button class="age-btn" data-age="5-8">5-8岁</button>
+                            <button class="age-btn" data-age="9-12">9-12岁</button>
+                            <button class="age-btn" data-age="13-16">13-16岁</button>
+                        </div>
+                    </div>
+                    <button id="start-debate-btn" class="primary-btn">开始辩论</button>
+                </div>
+            </section>
+
+            <!-- 辩论主题选择 -->
+            <section id="topics" class="topics-section hidden">
+                <h2>选择辩论主题</h2>
+                <p class="topics-hint">系统会根据您选择的年龄段推荐适合的辩论主题</p>
+                <div id="topics-container">
+                    <!-- 主题将在这里动态加载 -->
+                </div>
+                <button id="custom-topic-btn" class="secondary-btn">自定义主题</button>
+            </section>
+
+            <!-- 辩论界面 -->
+            <section id="debate" class="debate-section hidden">
+                <div class="debate-header">
+                    <h2 id="current-topic">辩论主题</h2>
+                    <div class="debate-info">
+                        <span id="debate-age">年龄段：</span>
+                        <span id="debate-side">您的立场：</span>
+                    </div>
+                </div>
+                
+                <!-- 主题故事 -->
+                <div id="topic-story" class="topic-story hidden"></div>
+                
+                <!-- 选择立场对话框 -->
+                <div id="side-selection" class="side-selection hidden">
+                    <h3>请选择您的立场：</h3>
+                    <div class="side-buttons">
+                        <button id="choose-pro" class="side-btn">正方</button>
+                        <button id="choose-con" class="side-btn">反方</button>
+                    </div>
+                </div>
+                
+                <!-- 辩论区域 -->
+                <div id="debate-content" class="debate-content">
+                    <div class="debate-container">
+                        <!-- 正方 -->
+                        <div class="debate-team pro-team">
+                            <h3>正方</h3>
+                            <div class="team-members">
+                                <div class="team-member user-member">
+                                    <div class="member-avatar">用户</div>
+                                    <div class="member-name">您</div>
+                                </div>
+                                <div class="team-member ai-member">
+                                    <div class="member-avatar">AI</div>
+                                    <div class="member-name">AI助手1</div>
+                                </div>
+                                <div class="team-member ai-member">
+                                    <div class="member-avatar">AI</div>
+                                    <div class="member-name">AI助手2</div>
+                                </div>
+                            </div>
+                            <div class="team-arguments">
+                                <!-- 正方论点会显示在这里 -->
+                            </div>
+                        </div>
+
+                        <!-- 反方 -->
+                        <div class="debate-team con-team">
+                            <h3>反方</h3>
+                            <div class="team-members">
+                                <div class="team-member ai-member">
+                                    <div class="member-avatar">AI</div>
+                                    <div class="member-name">AI对手1</div>
+                                </div>
+                                <div class="team-member ai-member">
+                                    <div class="member-avatar">AI</div>
+                                    <div class="member-name">AI对手2</div>
+                                </div>
+                                <div class="team-member ai-member">
+                                    <div class="member-avatar">AI</div>
+                                    <div class="member-name">AI对手3</div>
+                                </div>
+                            </div>
+                            <div class="team-arguments">
+                                <!-- 反方论点会显示在这里 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用户输入区域 -->
+                        <div class="user-input-area">
+                            <div id="user-argument-container">
+                                <textarea id="user-argument" placeholder="请输入您的论点..."></textarea>
+                                <button id="voice-input-btn" class="voice-input-btn" title="语音输入">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="input-actions">
+                                <button id="submit-argument-btn" class="primary-btn">提交论点</button>
+                                <button id="end-debate-btn" class="secondary-btn">结束辩论</button>
+                            </div>
+                            <div id="voice-status" class="voice-status hidden">
+                                <span id="voice-text">正在聆听...</span>
+                                <div class="voice-animation"></div>
+                            </div>
+                        </div>
+                </div>
+            </section>
+
+            <!-- 辩论总结 -->
+            <section id="summary" class="summary-section hidden">
+                <h2>辩论总结</h2>
+                <div class="summary-content">
+                    <div id="judge-summary">
+                        <!-- AI裁判的总结会显示在这里 -->
+                    </div>
+                    <div class="key-points">
+                        <h3>关键点回顾</h3>
+                        <ul id="summary-points">
+                            <!-- 关键点列表会显示在这里 -->
+                        </ul>
+                    </div>
+                    <div class="improvement-suggestions">
+                        <h3>思维拓展建议</h3>
+                        <div id="suggestions">
+                            <!-- 建议会显示在这里 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-actions">
+                    <button id="new-debate-btn" class="primary-btn">开始新辩论</button>
+                    <button id="back-home-btn" class="secondary-btn">返回首页</button>
+                </div>
+            </section>
+
+            <!-- 设置页面 -->
+            <section id="settings" class="settings-section hidden">
+                <h2>设置</h2>
+                <div class="settings-container">
+                    <div class="setting-group">
+                        <h3>界面设置</h3>
+                        <label>
+                            <input type="checkbox" id="dark-mode"> 深色模式
+                        </label>
+                        <label>
+                            <input type="checkbox" id="large-text"> 大字体
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <h3>辩论设置</h3>
+                        <label>
+                            AI对手数量：
+                            <select id="ai-opponent-count">
+                                <option value="2">2人</option>
+                                <option value="3" selected>3人</option>
+                                <option value="4">4人</option>
+                            </select>
+                        </label>
+                        <label>
+                            AI助手数量：
+                            <select id="ai-teammate-count">
+                                <option value="1">1人</option>
+                                <option value="2" selected>2人</option>
+                                <option value="3">3人</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <button id="save-settings-btn" class="primary-btn">保存设置</button>
+            </section>
+
+            <!-- 关于页面 -->
+            <section id="about" class="about-section hidden">
+                <h2>关于我们</h2>
+                <div class="about-content">
+                    <p>青少年逻辑思维辩论工具是一款专为5-16岁青少年设计的教育工具，旨在通过AI辅助辩论帮助青少年提升逻辑思维能力、批判性思考能力和表达能力。</p>
+                    <p>我们的使命是激发青少年的思维潜能，培养他们的创新思维和解决问题的能力，为未来的学习和生活打下坚实基础。</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2023 青少年逻辑思维辩论工具 - 提升思维能力，开启智慧未来</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
